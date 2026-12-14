@@ -101,7 +101,7 @@ code{background:#eef4fc;border-radius:6px;padding:1px 6px;font-size:13px}
 <footer>
 <a class="btn green" href="https://line.me/ti/g2/iXurN_a4Igx90UOYJNT1XqEdLmDSA95IK6mnDg" target="_blank" rel="noopener">💬 加入 ShiBaGPS LINE 社群</a>
 <a class="btn ghost" href="https://picmingpxset.vercel.app/" target="_blank" rel="noopener">🛣 柴狗路線生成器</a>
-<p style="margin-top:14px">ShiBaGPS iOS 安裝檢核 v2・請勿把 Apple ID 密碼給任何人，簽名只在你自己的電腦上輸入。</p>
+<p style="margin-top:14px">ShiBaGPS iOS 安裝檢核 v3・請勿把 Apple ID 密碼給任何人，簽名只在你自己的電腦上輸入。</p>
 </footer>
 </div>
 
@@ -135,7 +135,7 @@ var STAGES=[
 {id:"mac1",os:"mac",t:"下載並安裝 Sideloadly（Mac 版）",b:"<p>Mac 不需要 iTunes。到官網下載 macOS 版，拖到「應用程式」資料夾。只從官網下載。</p>"+btn(L.sideloadly,"⬇️ Sideloadly 官網")+tip("<p>第一次打開被擋：到「系統設定 → 隱私權與安全性」按「仍要打開」。</p>")}
 ]},
 {title:"階段三・下載 ShiBaGPS",steps:[
-{id:"dl1",t:"下載最新版 ShiBaGPS IPA",b:"<p>到雲端資料夾，選檔名 <code>ShiBaGPS-iOS-x.y.z.ipa</code> 中<strong>版本號最高</strong>的那個下載到電腦。</p>"+btn(DRIVE,"☁️ 開啟雲端資料夾")}
+{id:"dl1",t:"下載最新版 ShiBaGPS IPA",b:"<p>按下面按鈕就會<strong>直接下載最新版本</strong>到電腦，不用自己挑版本。</p><a class=\"btn\" id=\"latestBtn\" href=\"#\" target=\"_blank\" rel=\"noopener\">⏳ 查詢最新版本中…</a>"+btn(DRIVE,"☁️ 開啟雲端資料夾（備援）","ghost")}
 ]},
 {title:"階段四・安裝到 iPhone",steps:[
 {id:"ins1",t:"傳輸線連接 iPhone，點「信任」",b:"<p>iPhone 解鎖，跳出「信任這台電腦嗎？」按信任並輸入手機密碼。</p>"+tip("<p>Sideloadly 沒顯示手機：換一條傳輸線、換 USB 孔；Windows 再確認 iTunes 是官網版。</p>")},
@@ -215,6 +215,18 @@ document.querySelectorAll("#iosSeg button").forEach(function(b){b.addEventListen
 document.querySelectorAll("#tunSeg button").forEach(function(b){b.addEventListener("click",function(){state.tun=b.dataset.tun;localStorage.setItem("shibagps-tun",state.tun);render();});});
 document.getElementById("resetBtn").addEventListener("click",function(){if(confirm("確定要清除目前這版的勾選進度嗎？")){localStorage.removeItem(key());render();}});
 render();
+</script>
+<script>
+fetch("https://raw.githubusercontent.com/ShibadogRueiiiii/shibagps-ios-check/main/latest.json?t="+Date.now())
+.then(function(r){return r.json();})
+.then(function(d){
+  var b=document.getElementById("latestBtn");
+  if(b&&d&&d.fileId){b.href="https://drive.google.com/uc?export=download&id="+d.fileId;b.textContent="⬇️ 下載最新版 ShiBaGPS "+d.version+" IPA";}
+})
+.catch(function(){
+  var b=document.getElementById("latestBtn");
+  if(b){b.href="https://drive.google.com/drive/folders/1fc8QCCUuvIBTNVGDx5zzbHnM9m1fUmg-";b.textContent="☁️ 開啟雲端資料夾下載最新版";}
+});
 </script>
 </body>
 </html>
