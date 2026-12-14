@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🐶 ShiBaGPS iOS 安裝檢核</title>
+<meta name="description" content="ShiBaGPS iOS 版安裝教學：Windows / Mac 分版，一步一步勾選完成。">
+<style>
+:root{--bg:#E8F1FC;--card:#fff;--ink:#16324F;--blue:#2B7FFF;--muted:#5b7186;--line:#d7e5f5;--green:#06c755;--red:#e5484d;--amber:#f5a623}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;padding:16px 12px 48px}
+.wrap{max-width:760px;margin:0 auto}
+h1{font-size:26px;text-align:center;margin:10px 0 4px}
+.sub{text-align:center;color:var(--muted);font-size:14px;margin-bottom:16px}
+.card{background:var(--card);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px rgba(22,50,79,.06)}
+.card h2{font-size:17px;margin-bottom:10px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{flex:1;min-width:140px;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:10px 12px;font-size:15px;font-weight:700;cursor:pointer}
+.seg button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.seg small{display:block;font-weight:400;font-size:12px;opacity:.85}
+.progressbar{height:14px;background:var(--line);border-radius:999px;overflow:hidden;margin:8px 0 6px}
+.progressbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),#57a8ff);border-radius:999px;transition:width .3s}
+.prow{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted)}
+.reset{border:none;background:none;color:var(--red);font-size:14px;cursor:pointer;font-weight:700}
+.stage{font-size:18px;font-weight:800;margin:22px 4px 10px}
+.stage span{color:var(--blue)}
+.step{display:flex;gap:12px;align-items:flex-start}
+.step input[type=checkbox]{width:26px;height:26px;flex:0 0 auto;margin-top:2px;accent-color:var(--blue);cursor:pointer}
+.step .body{flex:1;min-width:0}
+.step h3{font-size:16px}
+.step.done h3{color:var(--muted);text-decoration:line-through}
+.step p{font-size:14px;color:#33506e;margin-top:4px}
+.step ul{font-size:14px;color:#33506e;margin:4px 0 0 18px}
+.btn{display:inline-block;background:var(--blue);color:#fff!important;text-decoration:none;font-weight:700;font-size:14px;border-radius:999px;padding:8px 16px;margin:8px 8px 0 0}
+.btn.ghost{background:#fff;color:var(--blue)!important;border:2px solid var(--blue)}
+.btn.green{background:var(--green)}
+details{margin-top:8px;background:#fff8ec;border:1px solid #f3dfae;border-radius:12px;padding:8px 12px}
+details summary{cursor:pointer;font-size:14px;font-weight:700;color:#8a6100}
+details p,details ul{font-size:14px;color:#6b5518}
+.warn{background:#fff1f1;border:1px solid #f5c6c6;border-radius:12px;padding:10px 12px;font-size:14px;color:#8c2b2e;margin-top:8px}
+.ok{background:#e9f9ef;border:1px solid #b7e6c6;border-radius:12px;padding:10px 12px;font-size:14px;color:#146c2e;margin-top:8px}
+#done{display:none;text-align:center;background:linear-gradient(135deg,#2B7FFF,#57a8ff);color:#fff;border-radius:18px;padding:22px 16px;margin-bottom:14px}
+#done h2{font-size:22px;margin-bottom:6px}
+.faq details{background:#fff;border-color:var(--line)}
+.faq summary{color:var(--ink)}
+.faq p,.faq ul{color:#33506e}
+footer{text-align:center;margin-top:26px;font-size:14px;color:var(--muted)}
+code{background:#eef4fc;border-radius:6px;padding:1px 6px;font-size:13px}
+@media(max-width:480px){h1{font-size:22px}.seg button{min-width:120px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>🐶 ShiBaGPS iOS 安裝檢核</h1>
+<p class="sub">新用戶照著一步一步勾選完成，就能讓 iPhone 飛起來。<br>進度會自動記住，關掉頁面下次打開繼續。</p>
+
+<div class="card">
+<h2>🖥️ 你用哪種電腦？</h2>
+<div class="seg" id="osSeg">
+<button data-os="win">🪟 Windows 電腦</button>
+<button data-os="mac">🍎 Mac 電腦</button>
+</div>
+<h2 style="margin-top:16px">📱 你的 iPhone 系統版本？</h2>
+<div class="seg" id="iosSeg">
+<button data-ios="27">iOS 27 以上<small>配對免電腦，手機上完成</small></button>
+<button data-ios="18">iOS 18–26<small>配對需電腦產生憑證一次</small></button>
+</div>
+<p style="font-size:13px;color:var(--muted);margin-top:8px">不知道版本？iPhone「設定 → 一般 → 關於本機」看 iOS 版本。</p>
+<h2 style="margin-top:16px">🔁 你有 LocalDevVPN 嗎？</h2>
+<div class="seg" id="tunSeg">
+<button data-tun="have">已安裝<small>手機裡已經有 LocalDevVPN</small></button>
+<button data-tun="bought">曾下載過<small>從 App Store「已購買」重裝</small></button>
+<button data-tun="new">都沒有（新用戶）<small>改用 Clash Mi 迴圈隧道</small></button>
+</div>
+<p style="font-size:13px;color:var(--muted);margin-top:8px">LocalDevVPN 已於 2026 年 12 月被 Apple 下架，新用戶下載不到，改用免費的 Clash Mi 一樣可以。</p>
+</div>
+
+<div class="card">
+<div class="prow"><strong id="ptext">完成 0 / 0</strong><span id="ppct">0%</span></div>
+<div class="progressbar"><i id="pbar"></i></div>
+<div class="prow"><span>全部勾完就安裝成功了 🎉</span><button class="reset" id="resetBtn">重置進度</button></div>
+</div>
+
+<div id="done"><h2>🎉 恭喜，全部完成！</h2><p>ShiBaGPS 已經可以飛了。記得每 7 天要續簽一次（看最後階段），有問題到 LINE 社群問大家。</p></div>
+
+<div id="list"></div>
+
+<div class="card faq">
+<h2>❓ 常見問題</h2>
+<details><summary>打開 ShiBaGPS 跳「未受信任開發者」</summary><p>iPhone「設定 → 一般 → VPN 與裝置管理」，點你的 Apple ID 那一列，按「信任」兩次。這是側載 App 的正常步驟。</p></details>
+<details><summary>握手失敗 Connection Reset</summary><ul><li>先連 Wi-Fi，或暫時關掉行動數據，再按一次握手（最常見原因）。</li><li>確認迴圈隧道已連線（LocalDevVPN Connect，或 Clash Mi 的 Loopback 已連線），狀態列有 VPN 圖示。</li><li>還是不行：ShiBaGPS 設定「移除配對檔」後重新配對一次。</li><li>確認開發者模式已開啟（設定 → 隱私權與安全性 → 開發者模式）。</li></ul></details>
+<details><summary>安裝失敗，說 App 數量超過上限</summary><p>免費 Apple ID 同時最多 3 個側載 App，ShiBaGPS 的動態島擴充也算 1 個。先移除其他側載 App（例如舊版工具），再重新安裝。</p></details>
+<details><summary>過幾天 App 打不開／閃退</summary><p>免費簽名 7 天到期了。用電腦 Sideloadly 覆蓋安裝一次（資料保留），或用 SideStore 在手機上續簽。</p></details>
+<details><summary>瞬移了但遊戲位置沒變</summary><ul><li>迴圈隧道（LocalDevVPN／Clash Mi）有沒有連線？握手有沒有成功？</li><li>先開 Apple 地圖確認位置有變，再進遊戲（遊戲可能要重開）。</li><li>確認 ShiBaGPS 設定頁是綠色「已載入合法信任憑證」。</li></ul></details>
+<details><summary>LocalDevVPN 在 App Store 找不到</summary><p>LocalDevVPN 已於 2026 年 12 月 10 日被 Apple 從 App Store 下架。已安裝的繼續可用、請勿刪除；曾下載過的到 App Store「已購買」重新下載；都沒有的新用戶請在上方選「都沒有（新用戶）」，照階段五用免費的 <strong>Clash Mi</strong> 做迴圈隧道，效果一樣。</p></details>
+<details><summary>Clash Mi 連線後網路變慢或不能上網？</summary><p>Loopback 設定只把 10.7.x.x 送進隧道，其他流量直連，正常不會影響上網。若異常：確認匯入的是本站提供的 Loopback 設定、沒有選到其他設定檔；關掉其他 VPN 再連一次。</p></details>
+<details><summary>可以用 WireGuard 代替嗎？</summary><p>不行，至少目前不行。WireGuard 本身不會把連線送回手機，需要 App 內建回應器（em_proxy）配合，ShiBaGPS 目前還沒內建。Clash Mi 的 loopback-address 能自己把 10.7.0.1 的連線送回本機，所以新用戶請用 Clash Mi。</p></details>
+<details><summary>Clash Mi 佔側載名額嗎？</summary><p>不佔。Clash Mi 是 App Store 正式上架的免費 App，不算在免費簽名 3 個側載名額裡。</p></details>
+</div>
+
+<footer>
+<a class="btn green" href="https://line.me/ti/g2/iXurN_a4Igx90UOYJNT1XqEdLmDSA95IK6mnDg" target="_blank" rel="noopener">💬 加入 ShiBaGPS LINE 社群</a>
+<a class="btn ghost" href="https://picmingpxset.vercel.app/" target="_blank" rel="noopener">🛣 柴狗路線生成器</a>
+<p style="margin-top:14px">ShiBaGPS iOS 安裝檢核 v2・請勿把 Apple ID 密碼給任何人，簽名只在你自己的電腦上輸入。</p>
+</footer>
+</div>
+
+<script>
+var DRIVE="https://drive.google.com/drive/folders/1fc8QCCUuvIBTNVGDx5zzbHnM9m1fUmg-";
+var L={
+ sideloadly:"https://sideloadly.io/",
+ itunes:"https://www.apple.com/itunes/download/win64",
+ icloud:"https://updates.cdn-apple.com/2020/windows/001-39935-20200911-1A70AA56-F448-11EA-8CC0-99D41950005E/iCloudSetup.exe",
+ localdevvpn:"https://apps.apple.com/us/app/localdevvpn/id6755608044",
+ clashmi:"https://apps.apple.com/tw/app/clash-mi/id6744321968",
+ loopbackYaml:"https://iamgasgass.github.io/iLoaderX/Loopback.yaml",
+ pairWin:"https://github.com/jkcoxson/idevice_pair/releases/latest/download/idevice_pair--windows-x86_64.exe",
+ pairMac:"https://github.com/jkcoxson/idevice_pair/releases/latest/download/idevice_pair--macos-universal.dmg",
+ sidestore:"https://sidestore.io/",
+ sidestoreIpa:"https://github.com/sidestore/sidestore/releases/latest/download/SideStore.ipa"
+};
+function btn(href,text,cls){return '<a class="btn '+(cls||"")+'" href="'+href+'" target="_blank" rel="noopener">'+text+'</a>';}
+function tip(t){return "<details><summary>⚠️ 常見卡關</summary>"+t+"</details>";}
+
+/* os: win/mac/both, ios: 27/18/both */
+var STAGES=[
+{title:"階段一・準備",steps:[
+{id:"prep1",t:"確認 iPhone 是 iOS 18 以上",b:"<p>「設定 → 一般 → 關於本機」看 iOS 版本，18 以上才能裝 ShiBaGPS。</p>"},
+{id:"prep2",t:"準備 Apple ID、傳輸線、Wi-Fi",b:"<p>需要一組 Apple ID（免費的就好）、一條能傳資料的傳輸線、家裡 Wi-Fi。第一次安裝一定要用電腦，之後可改用手機續簽。</p>"},
+{id:"prep3",t:"了解免費簽名限制",b:"<p>免費 Apple ID 簽名的 App <strong>7 天到期</strong>，到期覆蓋重裝就好、資料保留；同時最多 <strong>3 個</strong>側載 App（ShiBaGPS＋動態島擴充佔 2 個）。</p>"}
+]},
+{title:"階段二・電腦端程式",steps:[
+{id:"win1",os:"win",t:"安裝 iTunes 與 iCloud（Apple 官網版）",b:"<p>Windows 必須裝 Apple 官網版的 iTunes 和 iCloud，Sideloadly 才抓得到 iPhone。</p>"+btn(L.itunes,"⬇️ 下載 iTunes（官網版）")+btn(L.icloud,"⬇️ 下載 iCloud（官網版）","ghost")+tip("<p>如果電腦裡有 <strong>Microsoft Store 版</strong>的 iTunes / iCloud，要先移除，再裝官網版，不然會抓不到手機。</p>")},
+{id:"win2",os:"win",t:"下載並安裝 Sideloadly（Windows 版）",b:"<p>到官網下載 Windows 版安裝。只從官網下載，不要用來路不明的網站。</p>"+btn(L.sideloadly,"⬇️ Sideloadly 官網")},
+{id:"mac1",os:"mac",t:"下載並安裝 Sideloadly（Mac 版）",b:"<p>Mac 不需要 iTunes。到官網下載 macOS 版，拖到「應用程式」資料夾。只從官網下載。</p>"+btn(L.sideloadly,"⬇️ Sideloadly 官網")+tip("<p>第一次打開被擋：到「系統設定 → 隱私權與安全性」按「仍要打開」。</p>")}
+]},
+{title:"階段三・下載 ShiBaGPS",steps:[
+{id:"dl1",t:"下載最新版 ShiBaGPS IPA",b:"<p>到雲端資料夾，選檔名 <code>ShiBaGPS-iOS-x.y.z.ipa</code> 中<strong>版本號最高</strong>的那個下載到電腦。</p>"+btn(DRIVE,"☁️ 開啟雲端資料夾")}
+]},
+{title:"階段四・安裝到 iPhone",steps:[
+{id:"ins1",t:"傳輸線連接 iPhone，點「信任」",b:"<p>iPhone 解鎖，跳出「信任這台電腦嗎？」按信任並輸入手機密碼。</p>"+tip("<p>Sideloadly 沒顯示手機：換一條傳輸線、換 USB 孔；Windows 再確認 iTunes 是官網版。</p>")},
+{id:"ins2",t:"Sideloadly 簽名安裝",b:"<p>打開 Sideloadly，把 IPA 拖進去，輸入你的 Apple ID，按 Start。密碼只會傳給 Apple 驗證，不要給任何人。</p>"+tip("<p>跳兩步驟驗證是正常的，在 iPhone 上按允許並輸入驗證碼。安裝失敗說超過上限：先移除其他側載 App（最多 3 個）。</p>")},
+{id:"ins3",t:"信任開發者",b:"<p>iPhone「設定 → 一般 → VPN 與裝置管理」，點你的 Apple ID，按「信任」兩次，ShiBaGPS 就能打開了。</p>"},
+{id:"ins4",t:"開啟開發者模式",b:"<p>「設定 → 隱私權與安全性 → 開發者模式」打開，iPhone 會重新開機，開機後按「開啟」並輸入密碼。</p>"+tip("<p>找不到開發者模式選項：先用 Sideloadly 隨便裝一次 App，或接電腦後選項就會出現。</p>")},
+{id:"ins5",t:"打開 ShiBaGPS，同意免責聲明",b:"<p>第一次開啟勾選「我已詳細閱讀並同意」，進入五分頁介面。</p>"}
+]},
+{title:"階段五・迴圈隧道（讓手機連回自己）",steps:[
+{id:"tunHave1",tun:"have",t:"確認 LocalDevVPN 還在，不要刪除",b:"<p>你手機裡已經有 LocalDevVPN，照舊用就好。它已被 Apple 下架，刪掉就裝不回來了（除非曾下載過可從已購買重裝）。</p>"},
+{id:"tunHave2",tun:"have",t:"打開 LocalDevVPN 連線一次",b:"<p>按 Connect，允許加入 VPN 設定。狀態列出現 VPN 圖示就是連上了。</p>"},
+{id:"tunBought1",tun:"bought",t:"從「已購買」重新下載 LocalDevVPN",b:"<p>App Store 右上角頭像 →「已購買」→ 搜尋 LocalDevVPN → 點雲端下載圖示重裝。下架的 App 只要帳號曾下載過，通常還能這樣重裝。</p>"+tip("<p>已購買裡找不到：代表這個 Apple ID 沒下載過，請回上方改選「都沒有（新用戶）」，用 Clash Mi 方式。</p>")},
+{id:"tunBought2",tun:"bought",t:"打開 LocalDevVPN 連線一次",b:"<p>按 Connect，允許加入 VPN 設定。狀態列出現 VPN 圖示就是連上了。之後請勿刪除。</p>"},
+{id:"tunNew1",tun:"new",t:"安裝 Clash Mi（免費）",b:"<p>LocalDevVPN 已下架，新用戶改用 <strong>Clash Mi</strong>（App Store 免費上架，不佔側載名額）。它能把 10.7.0.1 的連線送回手機自己，效果跟 LocalDevVPN 一樣，其他上網流量不受影響。</p>"+btn(L.clashmi,"⬇️ Clash Mi（App Store）")+tip("<p>台灣區 App Store 搜尋「Clash Mi」也找得到，認明開發者 SUPERNOVA NEBULA LLC，不要下載來路不明的版本。</p>")},
+{id:"tunNew2",tun:"new",t:"匯入 Loopback 設定檔",b:"<p>在 iPhone 上點下面按鈕，會跳到 Clash Mi 匯入 Loopback 設定，按「Add／新增」確認。</p>"+btn("clashmi://install-config?url=https%3A%2F%2Fiamgasgass.github.io%2FiLoaderX%2FLoopback.yaml&name=Loopback&overwrite=false","📥 一鍵匯入 Loopback 到 Clash Mi")+tip("<p>按鈕沒反應時手動匯入：Clash Mi 裡按「+ → Add Profile Link（新增設定檔連結）」，貼上 <code>https://iamgasgass.github.io/iLoaderX/Loopback.yaml</code>。也可以點下方下載設定檔備用。</p>"+btn(L.loopbackYaml,"⬇️ 下載 Loopback.yaml","ghost"))},
+{id:"tunNew3",tun:"new",t:"選 Loopback 並連線",b:"<p>在 Clash Mi 選剛匯入的 <strong>Loopback</strong> 設定，按 Connect 連線，允許加入 VPN 設定。狀態列出現 VPN 圖示就是連上了。之後每次要用 ShiBaGPS 前，先把 Clash Mi 的 Loopback 連上。</p>"+tip("<p>iOS 同一時間只能連一個 VPN。用 ShiBaGPS 時請關掉其他 VPN。第一次握手請連 Wi-Fi（或暫關行動數據），成功後可開回行動數據。</p>")}
+]},
+{title:"階段六・取得配對憑證（RPPairing）",steps:[
+{id:"pair27a",ios:"27",t:"ShiBaGPS 開始本機配對",b:"<p>ShiBaGPS「設定 → 在本機配對（iOS 27 免電腦）」按開始配對，允許區域網路權限，記下畫面顯示的六位數代碼。App 不要關掉。</p>"},
+{id:"pair27b",ios:"27",t:"到系統設定輸入六位數",b:"<p>iPhone「設定 → 隱私權與安全性 → 開發者模式 → Pair with Host」，選 ShiBaGPS，輸入手機密碼，再輸入 App 顯示的六位數代碼。</p>"+tip("<p>清單裡找不到 ShiBaGPS：確認 ShiBaGPS 還開著、區域網路權限已允許，回到 App 重新開始配對。</p>")},
+{id:"pair18a",ios:"18",t:"電腦下載 idevice_pair",b:"<p>iOS 18–26 要用電腦產生一次配對憑證。下載對應你電腦系統的版本。</p>",win:btn(L.pairWin,"⬇️ idevice_pair（Windows）"),mac:btn(L.pairMac,"⬇️ idevice_pair（Mac）")},
+{id:"pair18b",ios:"18",t:"USB 連接，產生 RPPairing 憑證",b:"<p>iPhone 解鎖接上電腦並信任，打開 idevice_pair，選你的裝置，類型選 <strong>Remote pairing（RPPairing）</strong>，按 Create 產生，再 Save 存成檔案。</p>"+tip("<p>一定要選 Remote pairing，不要選 Lockdown，選錯 ShiBaGPS 用不了。</p>")},
+{id:"pair18c",ios:"18",t:"把憑證傳到 iPhone 匯入",b:"<p>用 AirDrop、雲端或 LINE 把憑證檔傳到 iPhone，在 ShiBaGPS「設定 → 匯入配對檔」選它；或複製內容後用「從剪貼簿貼上配對檔」。</p>"},
+{id:"pairOk",t:"確認綠色憑證文字",b:'<div class="ok">✅ ShiBaGPS 設定頁顯示綠色「已載入合法信任憑證（RPPairing）」，就是配對成功。</div>'}
+]},
+{title:"階段七・通道握手",steps:[
+{id:"hs1",t:"迴圈隧道連線＋連 Wi-Fi",b:"<p>確認迴圈隧道已連線（LocalDevVPN Connect，或 Clash Mi 的 Loopback 已連線），iPhone 連著 Wi-Fi（或暫時關掉行動數據）。第一次握手不要用 4G/5G。</p>"},
+{id:"hs2",t:"按「測試通道握手」",b:"<p>ShiBaGPS「設定 → 📡 測試通道握手（準備連線）」，看到 <strong>✅ 握手成功</strong> 就過關。</p>"+tip("<p>Connection Reset：照順序檢查——連 Wi-Fi 了嗎？迴圈隧道連線了嗎（LocalDevVPN／Clash Mi Loopback）？開發者模式開了嗎？還不行就移除配對檔重新配對。</p>")},
+{id:"hs3",t:"開回行動數據",b:"<p>握手成功後把行動數據開回來，之後就能全程用 4G/5G 巡航，不用一直連 Wi-Fi。</p>"}
+]},
+{title:"階段八・第一次飛",steps:[
+{id:"fly1",t:"首頁瞬移",b:"<p>首頁輸入座標（或移動地圖讓十字對準目標），按「🚀 一鍵起飛」。</p>"},
+{id:"fly2",t:"Apple 地圖確認位置",b:"<p>打開 Apple 地圖，藍點應該已經在你飛去的位置。</p>"+tip("<p>位置沒變：回階段七確認迴圈隧道連線＋握手成功。</p>")},
+{id:"fly3",t:"進 Pikmin Bloom 確認",b:"<p>打開遊戲確認位置正確。之後路線、種花、採果、掛盆都可以在路徑庫執行。</p>"},
+{id:"fly4",t:"知道怎麼還原",b:"<p>首頁右側「停止」按鈕會還原真實定位；路線運行中也可以暫停／停止，動態島會顯示進度。</p>"}
+]},
+{title:"階段九・之後維護（每 7 天）",steps:[
+{id:"mnt1",t:"7 天到期續簽",b:"<p>簽名到期 App 打不開時，用電腦 Sideloadly 把 IPA 再覆蓋安裝一次就好，路線和設定都保留。ShiBaGPS 設定頁有到期倒數可以看。</p>"},
+{id:"mnt2",t:"（進階）SideStore 手機續簽",b:"<p>裝了 SideStore 之後，續簽和裝新版都在手機上完成，不用接電腦。用 <strong>Sideloadly</strong> 把 SideStore.ipa 裝進手機就好，不要用 AltServer（常跳 anisette 錯誤）。</p>"+btn(L.sidestore,"🌐 SideStore 官網")+btn(L.sidestoreIpa,"⬇️ SideStore.ipa","ghost")+tip("<p>SideStore 本身也佔 1 個側載名額，加上 ShiBaGPS 和動態島擴充剛好 3 個，要算好。</p>")},
+{id:"mnt3",t:"檢查更新",b:"<p>ShiBaGPS「設定 → 🔄 檢查更新」，有新版會提示下載；也可以直接到雲端資料夾抓最新版覆蓋安裝。</p>"+btn(DRIVE,"☁️ 雲端資料夾","ghost")},
+{id:"mnt4",t:"定期備份",b:"<p>「設定 → 備份」匯出路線、標籤、腳印與設定，換手機或重裝時還原。</p>"}
+]}
+];
+
+var state={os:localStorage.getItem("shibagps-os")||"win",ios:localStorage.getItem("shibagps-ios")||"27",tun:localStorage.getItem("shibagps-tun")||"new"};
+function key(){return "shibagps-check-v2-"+state.os+"-"+state.ios+"-"+state.tun;}
+function load(){try{return JSON.parse(localStorage.getItem(key())||"{}");}catch(e){return {};}}
+function save(d){localStorage.setItem(key(),JSON.stringify(d));}
+function visible(s){return (!s.os||s.os===state.os)&&(!s.ios||s.ios===state.ios)&&(!s.tun||s.tun===state.tun);}
+
+function render(){
+ document.querySelectorAll("#osSeg button").forEach(function(b){b.classList.toggle("on",b.dataset.os===state.os);});
+ document.querySelectorAll("#iosSeg button").forEach(function(b){b.classList.toggle("on",b.dataset.ios===state.ios);});
+ document.querySelectorAll("#tunSeg button").forEach(function(b){b.classList.toggle("on",b.dataset.tun===state.tun);});
+ var done=load(),html="",total=0,finished=0;
+ STAGES.forEach(function(st){
+  var steps=st.steps.filter(visible);if(!steps.length)return;
+  html+='<div class="stage"><span>▸</span> '+st.title+'</div>';
+  steps.forEach(function(s){
+   total++;var isDone=!!done[s.id];if(isDone)finished++;
+   var extra=(state.os==="win"?s.win:s.mac)||"";
+   html+='<div class="card step'+(isDone?" done":"")+'"><input type="checkbox" data-id="'+s.id+'"'+(isDone?" checked":"")+'><div class="body"><h3>'+s.t+'</h3>'+s.b+extra+'</div></div>';
+  });
+ });
+ document.getElementById("list").innerHTML=html;
+ var pct=total?Math.round(finished/total*100):0;
+ document.getElementById("ptext").textContent="完成 "+finished+" / "+total;
+ document.getElementById("ppct").textContent=pct+"%";
+ document.getElementById("pbar").style.width=pct+"%";
+ document.getElementById("done").style.display=(total&&finished===total)?"block":"none";
+ document.querySelectorAll("#list input[type=checkbox]").forEach(function(cb){
+  cb.addEventListener("change",function(){var d=load();d[cb.dataset.id]=cb.checked;save(d);render();});
+ });
+}
+document.querySelectorAll("#osSeg button").forEach(function(b){b.addEventListener("click",function(){state.os=b.dataset.os;localStorage.setItem("shibagps-os",state.os);render();});});
+document.querySelectorAll("#iosSeg button").forEach(function(b){b.addEventListener("click",function(){state.ios=b.dataset.ios;localStorage.setItem("shibagps-ios",state.ios);render();});});
+document.querySelectorAll("#tunSeg button").forEach(function(b){b.addEventListener("click",function(){state.tun=b.dataset.tun;localStorage.setItem("shibagps-tun",state.tun);render();});});
+document.getElementById("resetBtn").addEventListener("click",function(){if(confirm("確定要清除目前這版的勾選進度嗎？")){localStorage.removeItem(key());render();}});
+render();
+</script>
+</body>
+</html>
