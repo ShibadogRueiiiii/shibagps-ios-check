@@ -10,11 +10,11 @@
       "localizedDescription": "柴狗定位助手 iOS 版：瞬移、路線、柴狗炮台、地名搜尋、步數。需迴圈隧道（LocalDevVPN／Clash Mi）與配對憑證，安裝教學見檢核網站。",
       "versions": [
         {
-          "version": "1.4.3",
-          "date": "2026-12-18T07:58:19Z",
-          "downloadURL": "https://drive.google.com/uc?export=download&id=1GvfGgPxO9mXM6tQ_GA39cue0Lv9FqR8k",
-          "size": 7863064,
-          "localizedDescription": "炮台一鍵貼上最後一張截圖。"
+          "version": "1.4.4",
+          "date": "2026-12-18T09:31:20Z",
+          "downloadURL": "https://drive.google.com/uc?export=download&id=1rLflobe26Pkq76UT0aWeizR1s8KG17Wc",
+          "size": 7891447,
+          "localizedDescription": "SideStore 共存韌性：隧道中斷提示＋一鍵/自動重新握手、HealthKit 與動態島缺失降級不閃退、指南新增 SideStore 共存說明。"
         }
       ]
     }
