@@ -104,12 +104,14 @@ code{background:#eef4fc;border-radius:6px;padding:1px 6px;font-size:13px}
 <details><summary>Clash Mi 連線後網路變慢或不能上網？</summary><p>Loopback 設定只把 10.7.x.x 送進隧道，其他流量直連，正常不會影響上網。若異常：確認匯入的是本站提供的 Loopback 設定、沒有選到其他設定檔；關掉其他 VPN 再連一次。</p></details>
 <details><summary>可以用 WireGuard 代替嗎？</summary><p>不行，至少目前不行。WireGuard 本身不會把連線送回手機，需要 App 內建回應器（em_proxy）配合，ShiBaGPS 目前還沒內建。Clash Mi 的 loopback-address 能自己把 10.7.0.1 的連線送回本機，所以新用戶請用 Clash Mi。</p></details>
 <details><summary>Clash Mi 佔側載名額嗎？</summary><p>不佔。Clash Mi 是 App Store 正式上架的免費 App，不算在免費簽名 3 個側載名額裡。</p></details>
+<details><summary>SideStore 跟 ShiBaGPS 一起裝會閃退／握手失敗？</summary><ul><li><strong>共用同一個迴圈隧道</strong>：iOS 同時只能連一個 VPN。SideStore 與 ShiBaGPS 都用 Clash Mi Loopback（或 LocalDevVPN）就好，<strong>不要另外開 SideStore 的 WireGuard／StosVPN</strong>，不然會把 ShiBaGPS 的隧道踢掉，握手變 Connection Reset、路線中斷。</li><li><strong>關閉 SideStore 背景自動續簽／按需 VPN</strong>：使用 ShiBaGPS 時先關掉，避免它在背景自己連 VPN 搶隧道；續簽改手動做，續簽完成後回 ShiBaGPS 重新握手。</li><li><strong>名額算好</strong>：免費簽名最多 3 個，SideStore＋ShiBaGPS＋動態島擴充剛好 3 個，不要再裝其他側載 App。</li><li><strong>一鍵更新／續簽</strong>：在 SideStore 加入 ShiBaGPS 來源 <code>https://shibadogrueiiiii.github.io/shibagps-ios-check/source.json</code>，之後新版與續簽直接在 SideStore 裡完成。</li></ul></details>
+<details><summary>裝了 SideStore 後 ShiBaGPS 開啟就閃退</summary><p>開啟就閃退多半是簽名或動態島擴充描述檔問題，不是隧道。先刪掉 ShiBaGPS，改用電腦 Sideloadly 或 iLoader 重新安裝（資料先用 App 內備份匯出）；握手失敗則先關掉 SideStore 的 VPN、重連 Clash Mi／LocalDevVPN 隧道再握手，仍失敗就移除配對檔重新配對（iOS 27 可在隱私權設定免電腦完成）。</p></details>
 </div>
 
 <footer>
 <a class="btn green" href="https://line.me/ti/g2/iXurN_a4Igx90UOYJNT1XqEdLmDSA95IK6mnDg" target="_blank" rel="noopener">💬 加入 ShiBaGPS LINE 社群</a>
 <a class="btn ghost" href="https://picmingpxset.vercel.app/" target="_blank" rel="noopener">🛣 柴狗路線生成器</a>
-<p style="margin-top:14px">ShiBaGPS iOS 安裝檢核 v4・請勿把 Apple ID 密碼給任何人，簽名只在你自己的電腦上輸入。</p>
+<p style="margin-top:14px">ShiBaGPS iOS 安裝檢核 v5・請勿把 Apple ID 密碼給任何人，簽名只在你自己的電腦上輸入。</p>
 </footer>
 </div>
 
@@ -182,7 +184,7 @@ var STAGES=[
 ]},
 {title:"階段九・之後維護（每 7 天）",steps:[
 {id:"mnt1",t:"7 天到期續簽",b:"<p>簽名到期 App 打不開時，用電腦 Sideloadly 把 IPA 再覆蓋安裝一次就好，路線和設定都保留。ShiBaGPS 設定頁有到期倒數可以看。</p>"},
-{id:"mnt2",t:"（進階）SideStore 手機續簽",b:"<p>裝了 SideStore 之後，續簽和裝新版都在手機上完成，不用接電腦。用 <strong>Sideloadly</strong> 把 SideStore.ipa 裝進手機就好，不要用 AltServer（常跳 anisette 錯誤）。</p>"+btn(L.sidestore,"🌐 SideStore 官網")+btn(L.sidestoreIpa,"⬇️ SideStore.ipa","ghost")+tip("<p>SideStore 本身也佔 1 個側載名額，加上 ShiBaGPS 和動態島擴充剛好 3 個，要算好。</p>")},
+{id:"mnt2",t:"（進階）SideStore 手機續簽",b:"<p>裝了 SideStore 之後，續簽和裝新版都在手機上完成，不用接電腦。用 <strong>Sideloadly</strong> 把 SideStore.ipa 裝進手機就好，不要用 AltServer（常跳 anisette 錯誤）。</p>"+btn(L.sidestore,"🌐 SideStore 官網")+btn(L.sidestoreIpa,"⬇️ SideStore.ipa","ghost")+tip("<p>SideStore 本身也佔 1 個側載名額，加上 ShiBaGPS 和動態島擴充剛好 3 個，要算好。裝好後在 SideStore 加入 ShiBaGPS 來源 https://shibadogrueiiiii.github.io/shibagps-ios-check/source.json 就能一鍵更新／續簽；兩個程式共用同一個 Clash Mi／LocalDevVPN 隧道，不要另外開 SideStore 的 WireGuard／StosVPN，並關閉 SideStore 背景自動續簽，避免搶隧道造成握手失敗。</p>")},
 {id:"mnt3",t:"檢查更新",b:"<p>ShiBaGPS「設定 → 🔄 檢查更新」，有新版會提示下載；也可以直接到雲端資料夾抓最新版覆蓋安裝。</p>"+btn(DRIVE,"☁️ 雲端資料夾","ghost")},
 {id:"mnt4",t:"定期備份",b:"<p>「設定 → 備份」匯出路線、標籤、腳印與設定，換手機或重裝時還原。</p>"}
 ]}

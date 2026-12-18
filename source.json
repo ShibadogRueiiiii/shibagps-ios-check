@@ -1,0 +1,23 @@
+{
+  "name": "ShiBaGPS",
+  "identifier": "com.shiba.shibagps.source",
+  "apps": [
+    {
+      "name": "ShiBaGPS",
+      "bundleIdentifier": "com.shiba.shibagps",
+      "developerName": "Shiba",
+      "iconURL": "https://shibadogrueiiiii.github.io/shibagps-ios-check/icon.png",
+      "localizedDescription": "柴狗定位助手 iOS 版：瞬移、路線、柴狗炮台、地名搜尋、步數。需迴圈隧道（LocalDevVPN／Clash Mi）與配對憑證，安裝教學見檢核網站。",
+      "versions": [
+        {
+          "version": "1.4.3",
+          "date": "2026-12-18T07:58:19Z",
+          "downloadURL": "https://drive.google.com/uc?export=download&id=1GvfGgPxO9mXM6tQ_GA39cue0Lv9FqR8k",
+          "size": 7863064,
+          "localizedDescription": "炮台一鍵貼上最後一張截圖。"
+        }
+      ]
+    }
+  ],
+  "news": []
+}
